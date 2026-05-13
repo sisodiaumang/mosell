@@ -1,0 +1,58 @@
+/* src/components/navbar.css */
+
+.btn1 {
+    
+    background-color: var(--my-btn1-bg);
+    border: 3px solid var(--my-btn1-border);
+    color: var(--my-btn1-text);
+    margin: 0 10px;
+    padding: 3px 10px;
+    border-radius: 5px;
+    font-weight: 600;
+}
+
+.btn1:hover {
+    background-color: var(--my-btn1-hover-bg);
+    color: var(--my-btn1-hover-text);
+}
+
+/* Base navbar styles - use CSS variables */
+.navbar {
+    background-color: var(--my-navbar-bg); /* Use CSS variable for background */
+    color: var(--my-navbar-text); /* Use CSS variable for text color */
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: background-color 0.3s ease, color 0.3s ease; /* Smooth transition */
+}
+
+/* Other existing styles (keep as is if not theme-dependent) */
+li a {
+    font-weight: bold; /* Use font-weight instead of font: bold */
+}
+
+/* DaisyUI dropdown background and text will be handled by data-theme automatically */
+.menu li a {
+    /* You might want to override link color for dropdown here if needed,
+       but DaisyUI's base-content should handle it well */
+}
+
+/* Ensure these are still relevant and not conflicting */
+.navmy {
+    justify-content: center;
+    align-items: center;
+    width: max-content;
+}
+
+.navbar-start {
+    width: 11rem;
+}
+
+.navbar-end {
+    width: max-content;
+}
+
+.navbar-center {
+    width: max-content;
+}

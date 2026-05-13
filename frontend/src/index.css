@@ -1,0 +1,194 @@
+/* These three lines are mandatory */
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom Tailwind layers should come AFTER the @tailwind directives
+   but before your static custom CSS classes. */
+
+/* === CORE BASE STYLES & THEME VARIABLES === */
+@layer base {
+  /* Remove the problematic universal border application.
+     If you want a universal border, you need to be explicit with width and color.
+     For example, if you wanted a subtle border around everything, you'd do:
+     @apply border border-[var(--border)]
+     BUT, applying a border to *every* element is usually not desired and can break layouts.
+     Let's remove it for now to fix the error.
+  */
+  /* * {
+    @apply border-border;  <-- REMOVED THIS LINE
+  } */
+
+  body {
+    /* These should ideally be managed by your React app's main wrapper (App.js)
+       or by DaisyUI's base-100/text-base-content if you're leaning on its themes.
+       Let's keep them here for global defaults, but component classes will override. */
+    @apply bg-background text-foreground;
+  }
+
+  /* Define your custom theme variables (light theme) */
+  :root {
+    /* Using your blue palette directly here for Tailwind,
+       and for custom CSS overrides. */
+    /* Light Theme */
+    --my-light-background: #F9F7F7;
+    --my-light-blue-gray: #DBE2EF;
+    --my-medium-blue: #3F72AF;
+    --my-dark-blue: #112D4E;
+    --my-darker-blue: #0F263D;
+    /* Added for dark theme variations */
+
+    /* DaisyUI-like semantic colors for :root (light) */
+    --background: var(--my-light-background);
+    --foreground: var(--my-dark-blue);
+    --card: #FFFFFF;
+    /* White for cards */
+    --card-foreground: var(--my-dark-blue);
+    --primary: var(--my-medium-blue);
+    --primary-foreground: #FFFFFF;
+    /* White text on primary */
+    --secondary: var(--my-light-blue-gray);
+    --secondary-foreground: var(--my-dark-blue);
+    --accent: var(--my-dark-blue);
+    --accent-foreground: var(--my-light-background);
+    --border: var(--my-light-blue-gray);
+    /* Default border color */
+    --input: var(--my-light-blue-gray);
+    --ring: var(--my-medium-blue);
+    --radius: 0.5rem;
+
+    /* Custom CSS variables (used in navbar.css) */
+    --my-navbar-bg: var(--my-light-background);
+    --my-navbar-text: var(--my-dark-blue);
+    --my-btn1-bg: var(--my-light-blue-gray);
+    --my-btn1-border: var(--my-medium-blue);
+    --my-btn1-text: var(--my-dark-blue);
+    --my-btn1-hover-bg: var(--my-medium-blue);
+    --my-btn1-hover-text: var(--my-light-blue-gray);
+
+    /* Remove color-scheme: dark; here. It should be applied to the <html> tag based on the 'dark' class. */
+    /* background-color: #ffffff !important; */
+    /* Remove or handle with Tailwind */
+    /* color: #000000 !important; */
+    /* Remove or handle with Tailwind */
+  }
+
+  /* Dark theme variables for the .dark class */
+  .dark {
+    /* Dark Theme */
+    --my-light-background: #F9F7F7;
+    /* Still reference for text color */
+    --my-light-blue-gray: #DBE2EF;
+    /* Still reference for accent/text color */
+    --my-medium-blue: #3F72AF;
+    --my-dark-blue: #112D4E;
+    --my-darker-blue: #0F263D;
+
+    /* DaisyUI-like semantic colors for .dark */
+    --background: var(--my-dark-blue);
+    /* Main dark background */
+    --foreground: var(--my-light-background);
+    /* Main light text on dark */
+    --card: var(--my-darker-blue);
+    /* Slightly darker for cards */
+    --card-foreground: var(--my-light-background);
+    --primary: var(--my-medium-blue);
+    /* Primary accent */
+    --primary-foreground: #FFFFFF;
+    --secondary: var(--my-darker-blue);
+    /* Secondary dark element */
+    --secondary-foreground: var(--my-light-blue-gray);
+    --accent: var(--my-light-blue-gray);
+    --accent-foreground: var(--my-dark-blue);
+    --border: var(--my-darker-blue);
+    /* Dark border color */
+    --input: var(--my-darker-blue);
+    --ring: var(--my-light-blue-gray);
+
+    /* Custom CSS variables for dark theme (used in navbar.css) */
+    --my-navbar-bg: var(--my-dark-blue);
+    --my-navbar-text: var(--my-light-blue-gray);
+    --my-btn1-bg: var(--my-medium-blue);
+    --my-btn1-border: var(--my-light-blue-gray);
+    --my-btn1-text: var(--my-light-background);
+    --my-btn1-hover-bg: var(--my-light-blue-gray);
+    --my-btn1-hover-text: var(--my-dark-blue);
+  }
+}
+
+/* === CUSTOM COMPONENT CLASSES === */
+@layer components {
+  .form-input {
+    /* ✅ FIX: Changed dark mode background and text colors for visibility */
+    @apply bg-gray-100 dark:bg-dark-blue text-dark-blue dark:text-light-background placeholder-gray-500 dark:placeholder-light-blue-gray border-none rounded-md py-3 px-4 my-2 w-full focus:outline-none focus:ring-2 focus:ring-medium-blue;
+  }
+  .form-input-underline {
+    @apply w-full bg-transparent border-0 border-b border-gray-400 dark:border-gray-600 
+           py-2 px-1 text-base text-dark-blue dark:text-light-background 
+           placeholder-gray-500 dark:placeholder-gray-500
+           transition-colors duration-300 
+           focus:outline-none focus:ring-0 focus:border-medium-blue dark:focus:border-light-blue-gray;
+  }
+
+  .social-icon {
+    @apply border border-gray-300 dark:border-light-blue-gray rounded-full inline-flex justify-center items-center m-1 h-10 w-10 text-dark-blue dark:text-light-blue-gray transition-colors duration-300 hover:bg-medium-blue hover:text-white dark:hover:bg-light-blue-gray dark:hover:text-dark-blue;
+  }
+
+  .form-btn {
+    /* Use Tailwind's direct color names or theme variables for background/border */
+    /* Assuming custom-blue maps to one of your palette colors, or you define it */
+    @apply rounded-full border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold py-3 px-11 uppercase tracking-wider transform transition-transform duration-75 ease-in active:scale-95 focus:outline-none;
+  }
+
+  .ghost {
+    @apply bg-transparent border-white dark:border-[var(--foreground)];
+    /* Make border white -> foreground */
+  }
+
+  .social-icon {
+    @apply border border-gray-300 dark:border-[var(--border)] rounded-full inline-flex justify-center items-center m-1 h-10 w-10 text-[var(--primary)] transition-colors duration-300 hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)];
+  }
+
+  .show-pass-btn {
+    @apply absolute right-4 top-1/2 -translate-y-1/2 bg-transparent border-none text-[var(--primary)] font-semibold cursor-pointer text-xs uppercase transition-colors duration-300 hover:text-[var(--accent)];
+  }
+}
+
+/* === STATIC CUSTOM CLASSES (if still needed, though generally try to use Tailwind) === */
+/* Replace these with Tailwind's direct color classes or DaisyUI's semantic classes
+   if possible, or ensure their colors are theme-aware. */
+/* If you use these, make sure their colors are explicitly defined in tailwind.config.js
+   or directly use the hex values with dark: prefix. */
+.bg1 {
+  background-color: rgb(249, 247, 247);
+  /* F9F7F7 */
+}
+
+.bg2 {
+  background-color: rgb(219, 226, 239);
+  /* DBE2EF */
+}
+
+.bg3 {
+  background-color: rgb(63, 114, 175);
+  /* 3F72AF */
+}
+
+.bg4 {
+  background-color: rgb(17, 45, 78);
+  /* 112D4E */
+}
+
+body {
+  /* IMPORTANT: Apply these styles to the body */
+  overflow-x: hidden;
+  /* This is the key to prevent horizontal scrolling on the body */
+  box-sizing: border-box;
+  /* Ensures padding and border are included in element's total width */
+  width: 100vw;
+  /* Ensure body takes full viewport width */
+  position: relative;
+  /* Sometimes needed for correct overflow behavior */
+  @apply bg-background text-foreground overflow-x-hidden;
+}
